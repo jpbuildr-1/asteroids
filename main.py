@@ -23,6 +23,7 @@ def main():
                 return
 
         pygame.Surface.fill(screen, BG_COLOR)
+        player.update(dt)
         player.draw(screen)
         pygame.display.flip()
 
