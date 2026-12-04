@@ -10,7 +10,12 @@ def main():
     dt = 0.0
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
+    updatable = []
+    drawable = []
+    Player.containers = (updatable, drawable)
     player = Player(x, y)
+    updatable = pygame.sprite.Group(player)
+    drawable = pygame.sprite.Group(player)
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
@@ -23,8 +28,11 @@ def main():
                 return
 
         pygame.Surface.fill(screen, BG_COLOR)
-        player.update(dt)
-        player.draw(screen)
+
+        updatable.update(dt)
+        for sprite in drawable:
+            sprite.draw(screen)
+
         pygame.display.flip()
 
         dt = clock.tick(60) / 1000
