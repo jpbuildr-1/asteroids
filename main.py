@@ -12,12 +12,10 @@ def main():
     dt = 0.0
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
-    updatable = []
-    drawable = []
-    Player.containers = (updatable, drawable)
     player = Player(x, y)
     updatable = pygame.sprite.Group(player)
     drawable = pygame.sprite.Group(player)
+    Player.containers = (updatable, drawable)
     asteroids = pygame.sprite.Group()
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
